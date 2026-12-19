@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T11:07:09.314Z",
+  "updatedAt": "2026-12-19T13:50:57.093Z",
   "activeTab": "history",
   "bodyweight": "69.55",
   "note": "",
@@ -16,8 +16,31 @@
     "a3": "20",
     "a4": "11"
   },
-  "completed": {},
-  "setsProgress": {},
+  "completed": {
+    "A_a1": false,
+    "A_a2": false,
+    "A_warm1": false,
+    "B_a1": false
+  },
+  "setsProgress": {
+    "A_a1": [
+      false,
+      false,
+      false
+    ],
+    "A_a2": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "B_a1": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
   "history": [
     {
       "id": 1797586091340,
