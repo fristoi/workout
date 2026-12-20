@@ -1,0 +1,218 @@
+{
+  "updatedAt": "2026-12-20T12:08:10.029Z",
+  "program": {
+    "warmup": [
+      {
+        "id": "warm1",
+        "name": "Разминка (суставная / лёгкая активность)",
+        "sets": "5–10 мин",
+        "setCount": 0,
+        "weight": "—",
+        "rest": "—",
+        "restSec": 0,
+        "afterRestSec": 0
+      }
+    ],
+    "A": [
+      {
+        "id": "a1",
+        "name": "Подтягивания + негативы",
+        "sets": "4 × макс",
+        "setCount": 3,
+        "weight": "Свой вес",
+        "rest": "3 мин",
+        "restSec": 180,
+        "afterRestSec": 180
+      },
+      {
+        "id": "a2",
+        "name": "Тяга гантели (упор в стул)",
+        "sets": "4 × 8–10",
+        "setCount": 4,
+        "defaultKg": 16,
+        "weight": "16 кг",
+        "rest": "3 мин",
+        "restSec": 180,
+        "afterRestSec": 180
+      },
+      {
+        "id": "a3",
+        "name": "Ягодичный мостик",
+        "sets": "4 × 12–15",
+        "setCount": 4,
+        "defaultKg": 28,
+        "weight": "28 кг",
+        "rest": "2 мин",
+        "restSec": 120,
+        "afterRestSec": 180
+      },
+      {
+        "id": "a4",
+        "name": "Бицепс сидя (локоть в бедро)",
+        "sets": "3 × 8–10",
+        "setCount": 3,
+        "defaultKg": 12,
+        "weight": "12 кг",
+        "rest": "1.5 мин",
+        "restSec": 90,
+        "afterRestSec": 120
+      }
+    ],
+    "B": [
+      {
+        "id": "b1",
+        "name": "Приседания с гантелями",
+        "sets": "3 × 10–12",
+        "setCount": 3,
+        "defaultKg": 3,
+        "dual": true,
+        "weight": "2 × 3 кг",
+        "rest": "2 мин",
+        "restSec": 120,
+        "afterRestSec": 180
+      },
+      {
+        "id": "b2",
+        "name": "Стульчик у стены",
+        "sets": "3 × 20–30 сек",
+        "setCount": 3,
+        "weight": "—",
+        "rest": "1.5 мин",
+        "restSec": 90,
+        "afterRestSec": 180
+      },
+      {
+        "id": "b3",
+        "name": "Отжимания классические (рюкзак)",
+        "sets": "4 × 10–12",
+        "setCount": 4,
+        "defaultKg": 11,
+        "weight": "11 кг",
+        "rest": "2 мин",
+        "restSec": 120,
+        "afterRestSec": 180
+      },
+      {
+        "id": "b4",
+        "name": "Жим гантелей сидя",
+        "sets": "4 × 8–10",
+        "setCount": 4,
+        "defaultKg": 10,
+        "dual": true,
+        "weight": "2 × 10 кг",
+        "rest": "2 мин",
+        "restSec": 120,
+        "afterRestSec": 180
+      },
+      {
+        "id": "b5",
+        "name": "Отжимания узким хватом (рюкзак)",
+        "sets": "3 × 8–12",
+        "setCount": 3,
+        "defaultKg": 11,
+        "weight": "11 кг",
+        "rest": "1.5 мин",
+        "restSec": 90,
+        "afterRestSec": 120
+      },
+      {
+        "id": "b6",
+        "name": "Подъём на носки стоя",
+        "sets": "3 × 15–20",
+        "setCount": 3,
+        "defaultKg": 10,
+        "dual": true,
+        "weight": "2 × 10 кг",
+        "rest": "1 мин",
+        "restSec": 60,
+        "afterRestSec": 120
+      }
+    ],
+    "abs": [
+      {
+        "id": "abs1",
+        "name": "Обратные скручивания",
+        "sets": "3 × 12–15",
+        "setCount": 3,
+        "weight": "—",
+        "rest": "1 мин",
+        "restSec": 60,
+        "afterRestSec": 90
+      },
+      {
+        "id": "abs2",
+        "name": "Русские скручивания",
+        "sets": "3 × 12–15",
+        "setCount": 3,
+        "weight": "—",
+        "rest": "1 мин",
+        "restSec": 60,
+        "afterRestSec": 90
+      },
+      {
+        "id": "abs3",
+        "name": "Велосипед",
+        "sets": "3 × 15–20",
+        "setCount": 3,
+        "weight": "—",
+        "rest": "1 мин",
+        "restSec": 60,
+        "afterRestSec": 90
+      }
+    ],
+    "posture": [
+      {
+        "id": "pos1",
+        "name": "Кошка-корова",
+        "sets": "6–8 циклов",
+        "setCount": 0,
+        "weight": "—",
+        "rest": "—",
+        "restSec": 0,
+        "afterRestSec": 0
+      },
+      {
+        "id": "pos2",
+        "name": "Вакуум живота",
+        "sets": "3 × 10 сек",
+        "setCount": 3,
+        "weight": "—",
+        "rest": "30–45 сек",
+        "restSec": 40,
+        "afterRestSec": 60
+      },
+      {
+        "id": "pos3",
+        "name": "Планка на прямых ногах",
+        "sets": "3 × 30 сек",
+        "setCount": 3,
+        "weight": "—",
+        "rest": "1 мин",
+        "restSec": 60,
+        "afterRestSec": 60
+      },
+      {
+        "id": "pos4",
+        "name": "Растяжка паха стоя",
+        "sets": "2 × 30 сек (на ногу)",
+        "setCount": 2,
+        "weight": "—",
+        "rest": "—",
+        "restSec": 0,
+        "afterRestSec": 0
+      }
+    ],
+    "cooldown": [
+      {
+        "id": "cool1",
+        "name": "Заминка: дорожка 10 мин",
+        "sets": "5.5 км/ч или с небольшим уклоном",
+        "setCount": 0,
+        "weight": "10 мин",
+        "rest": "—",
+        "restSec": 0,
+        "afterRestSec": 0
+      }
+    ]
+  }
+}
