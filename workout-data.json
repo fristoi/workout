@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-19T13:50:57.093Z",
+  "updatedAt": "2026-12-22T09:08:39.184Z",
   "activeTab": "history",
-  "bodyweight": "69.55",
+  "bodyweight": "68.90",
   "note": "",
   "recoveryMode": false,
   "workoutStartTime": null,
   "workoutElapsedAccumSec": 0,
   "sessionPaused": false,
   "weights": {
-    "b3": "9 кг",
-    "b4": "9",
-    "b5": "9 кг",
-    "b6": "2 × 9 кг",
+    "b3": "10",
+    "b4": "10",
+    "b5": "10",
+    "b6": "10",
     "a2": "14",
     "a3": "20",
     "a4": "11"
@@ -19,8 +19,7 @@
   "completed": {
     "A_a1": false,
     "A_a2": false,
-    "A_warm1": false,
-    "B_a1": false
+    "A_warm1": false
   },
   "setsProgress": {
     "A_a1": [
@@ -33,15 +32,191 @@
       false,
       false,
       false
-    ],
-    "B_a1": [
-      false,
-      false,
-      false,
-      false
     ]
   },
   "history": [
+    {
+      "id": 1797930508166,
+      "workoutType": "B",
+      "isRecovery": true,
+      "modeLabel": "Восстановительная",
+      "isoDate": "2026-12-22",
+      "date": "22.12.2026",
+      "time": "17:08",
+      "durationSec": 6879,
+      "duration": "1 ч 54 мин 39 сек",
+      "bodyweight": "68.90",
+      "note": "",
+      "doneCount": 15,
+      "totalCount": 15,
+      "exercises": [
+        {
+          "id": "warm1",
+          "name": "Разминка (суставная / лёгкая активность)",
+          "sets": "5–10 мин",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        },
+        {
+          "id": "b1",
+          "name": "Приседания с гантелями",
+          "sets": "3 × 10–12",
+          "weight": "2 × 3 кг",
+          "weightNum": 3,
+          "dual": true,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "b2",
+          "name": "Стульчик у стены",
+          "sets": "3 × 20–30 сек",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "b3",
+          "name": "Отжимания классические (рюкзак)",
+          "sets": "4 × 10–12",
+          "weight": "10 кг",
+          "weightNum": 10,
+          "dual": false,
+          "done": true,
+          "setCount": 4,
+          "doneSets": 4
+        },
+        {
+          "id": "b4",
+          "name": "Жим гантелей сидя",
+          "sets": "4 × 8–10",
+          "weight": "2 × 10 кг",
+          "weightNum": 10,
+          "dual": true,
+          "done": true,
+          "setCount": 4,
+          "doneSets": 4
+        },
+        {
+          "id": "b5",
+          "name": "Отжимания узким хватом (рюкзак)",
+          "sets": "3 × 8–12",
+          "weight": "10 кг",
+          "weightNum": 10,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "b6",
+          "name": "Подъём на носки стоя",
+          "sets": "3 × 15–20",
+          "weight": "2 × 10 кг",
+          "weightNum": 10,
+          "dual": true,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "abs1",
+          "name": "Обратные скручивания",
+          "sets": "3 × 12–15",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "abs2",
+          "name": "Русские скручивания",
+          "sets": "3 × 12–15",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "abs3",
+          "name": "Велосипед",
+          "sets": "3 × 15–20",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "pos1",
+          "name": "Кошка-корова",
+          "sets": "6–8 циклов",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        },
+        {
+          "id": "pos2",
+          "name": "Вакуум живота",
+          "sets": "3 × 10 сек",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "pos3",
+          "name": "Планка на прямых ногах",
+          "sets": "3 × 30 сек",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "pos4",
+          "name": "Растяжка паха стоя",
+          "sets": "2 × 30 сек (на ногу)",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 2,
+          "doneSets": 2
+        },
+        {
+          "id": "cool1",
+          "name": "Заминка: дорожка 10 мин",
+          "sets": "5.5 км/ч или с небольшим уклоном",
+          "weight": "10 мин",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        }
+      ]
+    },
     {
       "id": 1797586091340,
       "workoutType": "A",
