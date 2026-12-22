@@ -28,6 +28,10 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            overflow-x: clip;
+        }
+
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
@@ -35,6 +39,7 @@
             padding-bottom: 100px;
             max-width: 600px;
             margin: 0 auto;
+            overflow-x: clip;
         }
 
         header {
@@ -213,9 +218,12 @@
             transition: width 0.25s ease;
         }
 
+        .session-timer-anchor {
+            margin-top: 10px;
+        }
+
         .session-timer-bar {
-            margin-top: 8px;
-            background: var(--card-bg);
+            background: #1b1b1b;
             border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 8px 12px;
@@ -225,17 +233,30 @@
             gap: 8px;
             font-size: 0.82rem;
             color: var(--text-muted);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .session-timer-bar.is-stuck {
+            position: fixed;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 568px;
+            z-index: 95;
+            margin-top: 0;
         }
 
         .session-timer-bar.running {
-            border-color: rgba(16, 185, 129, 0.45);
-            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.55);
+            background: #132620;
             color: #d1fae5;
         }
 
         .session-timer-bar.paused {
-            border-color: rgba(245, 158, 11, 0.45);
-            background: rgba(245, 158, 11, 0.08);
+            border-color: rgba(245, 158, 11, 0.55);
+            background: #292011;
             color: #fde68a;
         }
 
@@ -1453,11 +1474,13 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progress-fill"></div>
             </div>
-            <div class="session-timer-bar" id="session-timer-bar">
-                <span id="session-timer-label">⏱ Время тренировки: отметь разминку для старта</span>
-                <div class="session-timer-right">
-                    <span class="session-timer-value" id="session-timer-value">00:00</span>
-                    <button type="button" class="btn-pause-session" id="btn-pause-session" onclick="toggleSessionPause()" style="display: none;">⏸ Пауза</button>
+            <div class="session-timer-anchor" id="session-timer-anchor">
+                <div class="session-timer-bar" id="session-timer-bar">
+                    <span id="session-timer-label">⏱ Время тренировки: отметь разминку для старта</span>
+                    <div class="session-timer-right">
+                        <span class="session-timer-value" id="session-timer-value">00:00</span>
+                        <button type="button" class="btn-pause-session" id="btn-pause-session" onclick="toggleSessionPause()" style="display: none;">⏸ Пауза</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2385,6 +2408,7 @@
                 updateSessionTimerUI();
                 renderWorkout();
             }
+            updateStickySessionTimer();
         }
 
         function switchTab(tab) {
@@ -3543,59 +3567,184 @@
             `;
         }
 
-        // --- Timer Logic ---
+        // --- Timer Logic (Native RestTimer bridge + fallback) ---
         let timerInterval = null;
+        let timerEndEpochMs = 0;
         let timeLeft = 0;
+        let timerFinishedState = false;
 
-        function startTimer(seconds, labelText = 'Таймер отдыха') {
-            clearInterval(timerInterval);
-            timeLeft = seconds;
+        function getNativeRestTimerPlugin() {
+            const cap = window.Capacitor;
+            if (!cap) return null;
+            if (cap.Plugins && cap.Plugins.RestTimer) return cap.Plugins.RestTimer;
+            if (typeof cap.registerPlugin === 'function') {
+                try {
+                    return cap.registerPlugin('RestTimer');
+                } catch (e) {}
+            }
+            return null;
+        }
+
+        function stopLocalTimerTicker() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function applyFinishedUiState(customLabel = 'Отдых завершён — можно к следующему подходу') {
+            stopLocalTimerTicker();
+            timeLeft = 0;
+            timerEndEpochMs = 0;
+            timerFinishedState = true;
+
             const bar = document.getElementById('timer-bar');
             const label = document.getElementById('timer-label');
-            bar.classList.remove('finished');
-            label.textContent = labelText;
+            if (bar) {
+                bar.classList.add('visible');
+                bar.classList.add('finished');
+            }
+            if (label) {
+                label.textContent = customLabel;
+            }
             updateTimerDisplay();
-            bar.classList.add('visible');
+        }
 
+        function applyRunningUiState(seconds, labelText = null) {
+            const safeSec = Math.max(0, Math.ceil(Number(seconds) || 0));
+            const bar = document.getElementById('timer-bar');
+            const label = document.getElementById('timer-label');
+
+            timerFinishedState = false;
+            timeLeft = safeSec;
+            timerEndEpochMs = Date.now() + safeSec * 1000;
+
+            if (bar) {
+                bar.classList.remove('finished');
+                bar.classList.add('visible');
+            }
+            if (label && labelText) {
+                label.textContent = labelText;
+            }
+            updateTimerDisplay();
+
+            stopLocalTimerTicker();
             timerInterval = setInterval(() => {
-                timeLeft--;
-                if (timeLeft <= 0) {
-                    timeLeft = 0;
-                    clearInterval(timerInterval);
-                    timerInterval = null;
-                    updateTimerDisplay();
-                    bar.classList.add('finished');
-                    label.textContent = 'Отдых завершён — можно к следующему подходу';
-                    playBeep();
-                } else {
-                    updateTimerDisplay();
+                const remSec = Math.max(0, Math.ceil((timerEndEpochMs - Date.now()) / 1000));
+                timeLeft = remSec;
+                updateTimerDisplay();
+
+                if (remSec <= 0) {
+                    applyFinishedUiState();
+                    const nativePlugin = getNativeRestTimerPlugin();
+                    if (!nativePlugin) {
+                        playBeep();
+                    } else {
+                        syncTimerWithNative();
+                    }
                 }
-            }, 1000);
+            }, 500);
+        }
+
+        function startTimer(seconds, labelText = 'Таймер отдыха') {
+            const safeSec = Math.max(1, Math.floor(Number(seconds) || 60));
+            applyRunningUiState(safeSec, labelText);
+
+            const nativePlugin = getNativeRestTimerPlugin();
+            if (nativePlugin && typeof nativePlugin.startTimer === 'function') {
+                nativePlugin.startTimer({
+                    seconds: safeSec,
+                    label: labelText
+                }).catch(() => {});
+            }
         }
 
         function addTime(seconds) {
-            if (timeLeft === 0 && !timerInterval) {
-                startTimer(seconds, 'Добавленное время отдыха');
+            const addSec = Math.max(1, Math.floor(Number(seconds) || 30));
+            const nativePlugin = getNativeRestTimerPlugin();
+
+            if (timerFinishedState || (timeLeft === 0 && !timerInterval)) {
+                startTimer(addSec, 'Добавленное время отдыха');
                 return;
             }
-            timeLeft += seconds;
-            document.getElementById('timer-bar').classList.remove('finished');
-            updateTimerDisplay();
+
+            const currentRem = Math.max(0, Math.ceil((timerEndEpochMs - Date.now()) / 1000));
+            const nextSec = currentRem + addSec;
+            applyRunningUiState(nextSec);
+
+            if (nativePlugin && typeof nativePlugin.addTime === 'function') {
+                nativePlugin.addTime({ seconds: addSec }).catch(() => {});
+            }
         }
 
         function stopTimer() {
-            clearInterval(timerInterval);
-            timerInterval = null;
+            stopLocalTimerTicker();
             timeLeft = 0;
+            timerEndEpochMs = 0;
+            timerFinishedState = false;
+
             const bar = document.getElementById('timer-bar');
-            bar.classList.remove('finished');
-            bar.classList.remove('visible');
+            if (bar) {
+                bar.classList.remove('finished');
+                bar.classList.remove('visible');
+            }
+            updateTimerDisplay();
+
+            const nativePlugin = getNativeRestTimerPlugin();
+            if (nativePlugin && typeof nativePlugin.stopTimer === 'function') {
+                nativePlugin.stopTimer().catch(() => {});
+            }
+        }
+
+        async function syncTimerWithNative() {
+            const nativePlugin = getNativeRestTimerPlugin();
+            if (!nativePlugin || typeof nativePlugin.getState !== 'function') {
+                if (timerInterval && timerEndEpochMs > 0) {
+                    const remSec = Math.max(0, Math.ceil((timerEndEpochMs - Date.now()) / 1000));
+                    timeLeft = remSec;
+                    updateTimerDisplay();
+                    if (remSec <= 0) {
+                        applyFinishedUiState();
+                    }
+                }
+                return;
+            }
+
+            try {
+                const state = await nativePlugin.getState();
+                if (!state) return;
+
+                if (state.finished) {
+                    applyFinishedUiState(state.label ? `${state.label} — время вышло` : 'Отдых завершён — можно к следующему подходу');
+                    return;
+                }
+
+                if (state.running && (Number(state.remainingSec) || 0) > 0) {
+                    applyRunningUiState(Number(state.remainingSec), state.label || null);
+                    return;
+                }
+
+                if (!state.running && !state.finished) {
+                    const bar = document.getElementById('timer-bar');
+                    if (bar && bar.classList.contains('visible') && !timerFinishedState) {
+                        stopLocalTimerTicker();
+                        timeLeft = 0;
+                        timerEndEpochMs = 0;
+                        bar.classList.remove('finished');
+                        bar.classList.remove('visible');
+                        updateTimerDisplay();
+                    }
+                }
+            } catch (e) {}
         }
 
         function updateTimerDisplay() {
             const mins = Math.floor(timeLeft / 60).toString().padStart(2, '0');
             const secs = (timeLeft % 60).toString().padStart(2, '0');
-            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+            const el = document.getElementById('timer-display');
+            if (el) {
+                el.textContent = `${mins}:${secs}`;
+            }
         }
 
         function playBeep() {
@@ -3620,6 +3769,53 @@
                 });
             } catch (e) {}
         }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                syncTimerWithNative();
+            }
+        });
+
+        window.addEventListener('focus', () => {
+            syncTimerWithNative();
+        });
+
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App && typeof window.Capacitor.Plugins.App.addListener === 'function') {
+            window.Capacitor.Plugins.App.addListener('resume', () => {
+                syncTimerWithNative();
+            });
+        }
+
+        function updateStickySessionTimer() {
+            const anchor = document.getElementById('session-timer-anchor');
+            const bar = document.getElementById('session-timer-bar');
+            const workoutView = document.getElementById('workout-view');
+            if (!anchor || !bar || !workoutView) return;
+
+            if (workoutView.style.display === 'none') {
+                bar.classList.remove('is-stuck');
+                anchor.style.height = '';
+                return;
+            }
+
+            const rect = anchor.getBoundingClientRect();
+            const shouldStick = rect.top <= 8;
+
+            if (shouldStick) {
+                if (!bar.classList.contains('is-stuck')) {
+                    anchor.style.height = bar.offsetHeight + 'px';
+                    bar.classList.add('is-stuck');
+                }
+            } else {
+                if (bar.classList.contains('is-stuck')) {
+                    bar.classList.remove('is-stuck');
+                    anchor.style.height = '';
+                }
+            }
+        }
+
+        window.addEventListener('scroll', updateStickySessionTimer, { passive: true });
+        window.addEventListener('resize', updateStickySessionTimer);
 
         // Init
         sortHistoryChronologicallyDesc();
