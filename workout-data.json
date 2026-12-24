@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-24T10:47:40.440Z",
+  "updatedAt": "2026-12-24T10:48:04.211Z",
   "activeTab": "A",
   "bodyweight": "68.90",
   "note": "",
   "recoveryMode": false,
-  "workoutStartTime": 1798109104955,
+  "workoutStartTime": null,
   "workoutElapsedAccumSec": 0,
   "sessionPaused": false,
   "weights": {
@@ -17,15 +17,15 @@
     "a4": "11"
   },
   "completed": {
-    "A_a1": true,
+    "A_a1": false,
     "A_a2": false,
-    "A_warm1": true
+    "A_warm1": false
   },
   "setsProgress": {
     "A_a1": [
-      true,
-      true,
-      true
+      false,
+      false,
+      false
     ],
     "A_a2": [
       false,
