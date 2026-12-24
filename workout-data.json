@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T13:50:02.139Z",
-  "activeTab": "A",
+  "updatedAt": "2026-12-24T14:29:13.756Z",
+  "activeTab": "history",
   "bodyweight": "69.20",
   "note": "",
   "recoveryMode": false,
@@ -16,8 +16,17 @@
     "a3": "20",
     "a4": "11"
   },
-  "completed": {},
-  "setsProgress": {},
+  "completed": {
+    "A_warm1": false,
+    "A_a1": false
+  },
+  "setsProgress": {
+    "A_a1": [
+      false,
+      false,
+      false
+    ]
+  },
   "history": [
     {
       "id": 1798120197584,
@@ -26,9 +35,9 @@
       "modeLabel": "Восстановительная",
       "isoDate": "2026-12-24",
       "date": "24.12.2026",
-      "time": "21:49",
-      "durationSec": 10849,
-      "duration": "3 ч 00 мин 49 сек",
+      "time": "20:09",
+      "durationSec": 4849,
+      "duration": "1 ч 20 мин 49 сек",
       "bodyweight": "69.20",
       "note": "",
       "doneCount": 10,
@@ -144,7 +153,9 @@
           "setCount": 0,
           "doneSets": 0
         }
-      ]
+      ],
+      "startTime": "18:49",
+      "createdAt": 1798114140000
     },
     {
       "id": 1797930508166,
