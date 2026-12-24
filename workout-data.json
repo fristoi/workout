@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-24T11:29:45.207Z",
+  "updatedAt": "2026-12-24T13:50:02.139Z",
   "activeTab": "A",
-  "bodyweight": "68.90",
+  "bodyweight": "69.20",
   "note": "",
   "recoveryMode": false,
-  "workoutStartTime": 1798109348166,
+  "workoutStartTime": null,
   "workoutElapsedAccumSec": 0,
   "sessionPaused": false,
   "weights": {
@@ -16,33 +16,136 @@
     "a3": "20",
     "a4": "11"
   },
-  "completed": {
-    "A_a1": true,
-    "A_a2": true,
-    "A_warm1": true,
-    "A_a3": false
-  },
-  "setsProgress": {
-    "A_a1": [
-      true,
-      true,
-      true,
-      true
-    ],
-    "A_a2": [
-      true,
-      true,
-      true,
-      true
-    ],
-    "A_a3": [
-      true,
-      false,
-      false,
-      false
-    ]
-  },
+  "completed": {},
+  "setsProgress": {},
   "history": [
+    {
+      "id": 1798120197584,
+      "workoutType": "A",
+      "isRecovery": true,
+      "modeLabel": "Восстановительная",
+      "isoDate": "2026-12-24",
+      "date": "24.12.2026",
+      "time": "21:49",
+      "durationSec": 10849,
+      "duration": "3 ч 00 мин 49 сек",
+      "bodyweight": "69.20",
+      "note": "",
+      "doneCount": 10,
+      "totalCount": 10,
+      "exercises": [
+        {
+          "id": "warm1",
+          "name": "Разминка (суставная / лёгкая активность)",
+          "sets": "5–10 мин",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        },
+        {
+          "id": "a1",
+          "name": "Подтягивания + негативы",
+          "sets": "4 × макс",
+          "weight": "Свой вес",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 4
+        },
+        {
+          "id": "a2",
+          "name": "Тяга гантели (упор в стул)",
+          "sets": "4 × 8–10",
+          "weight": "14 кг",
+          "weightNum": 14,
+          "dual": false,
+          "done": true,
+          "setCount": 4,
+          "doneSets": 4
+        },
+        {
+          "id": "a3",
+          "name": "Ягодичный мостик",
+          "sets": "4 × 12–15",
+          "weight": "20 кг",
+          "weightNum": 20,
+          "dual": false,
+          "done": true,
+          "setCount": 4,
+          "doneSets": 4
+        },
+        {
+          "id": "a4",
+          "name": "Бицепс сидя (локоть в бедро)",
+          "sets": "3 × 8–10",
+          "weight": "11 кг",
+          "weightNum": 11,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "pos1",
+          "name": "Кошка-корова",
+          "sets": "6–8 циклов",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        },
+        {
+          "id": "pos2",
+          "name": "Вакуум живота",
+          "sets": "3 × 10 сек",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "pos3",
+          "name": "Планка на прямых ногах",
+          "sets": "3 × 30 сек",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 3,
+          "doneSets": 3
+        },
+        {
+          "id": "pos4",
+          "name": "Растяжка паха стоя",
+          "sets": "2 × 30 сек (на ногу)",
+          "weight": "—",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 2,
+          "doneSets": 2
+        },
+        {
+          "id": "cool1",
+          "name": "Заминка: дорожка 10 мин",
+          "sets": "5.5 км/ч или с небольшим уклоном",
+          "weight": "10 мин",
+          "weightNum": null,
+          "dual": false,
+          "done": true,
+          "setCount": 0,
+          "doneSets": 0
+        }
+      ]
+    },
     {
       "id": 1797930508166,
       "workoutType": "B",
