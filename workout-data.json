@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T07:55:05.575Z",
-  "activeTab": "A",
+  "updatedAt": "2026-12-30T07:55:46.387Z",
+  "activeTab": "history",
   "bodyweight": "68.80",
   "note": "",
   "recoveryMode": false,
@@ -21,7 +21,7 @@
   "history": [
     {
       "id": 1798617298403,
-      "createdAt": 1798617298403,
+      "createdAt": 1798617240000,
       "workoutType": "A",
       "isRecovery": true,
       "modeLabel": "Восстановительная",
@@ -31,8 +31,8 @@
       "time": "15:54",
       "durationSec": 4724,
       "duration": "1 ч 18 мин 44 сек",
-      "bodyweight": "68.80",
-      "note": "",
+      "bodyweight": "68.75",
+      "note": "Тоже проспал",
       "doneCount": 10,
       "totalCount": 10,
       "exercises": [
